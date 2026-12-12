@@ -151,10 +151,6 @@ final readonly class HwbColor extends AbstractColor
 
     public function toCss(?string $space = null): string
     {
-        if ($space) {
-            self::normalizeSpaceName($space);
-        }
-
         $h = self::formatCssFloat($this->h);
         $w = self::formatCssFloat($this->w * 100.0);
         $b = self::formatCssFloat($this->b * 100.0);
@@ -174,7 +170,7 @@ final readonly class HwbColor extends AbstractColor
 
         $sum = $w + $k;
         if ($sum >= 1.0) {
-            $g = $sum > 0.0 ? $w / $sum : 0.0;
+            $g = $w / $sum;
 
             return new SrgbColor($g, $g, $g, $a);
         }
